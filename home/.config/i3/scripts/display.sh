@@ -54,14 +54,17 @@ fix() {
 watch() {
     # Only one watcher at a time
     exec 9>"${XDG_RUNTIME_DIR:-/tmp}/display-watch.lock"
-    flock -n 9 || exit 0
+    flock -w 5 9 || exit 0  # wait for a previous i3's watcher to finish exiting
 
     layout
     last=$(cat "$HDMI_STATUS" 2>/dev/null)
     last_screens=$(xrandr --listactivemonitors)
 
-    # Wake up on any i3 output change (arandr, xrandr) or cable hotplug
-    { i3-msg -t subscribe -m '["output"]' & udevadm monitor --udev --subsystem-match=drm & wait; } |
+    # Wake up on any i3 output change (arandr, xrandr) or cable hotplug.
+    # i3-msg ends when i3 exits or restarts: stop udevadm too, so this watcher
+    # exits and frees the lock for the next one.
+    { udevadm monitor --udev --subsystem-match=drm & u=$!
+      i3-msg -t subscribe -m '["output"]'; kill "$u"; } |
     while read -r _; do
         sleep 1
         now=$(cat "$HDMI_STATUS" 2>/dev/null)

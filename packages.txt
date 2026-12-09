@@ -44,6 +44,7 @@ playerctl
 
 # Network
 networkmanager
+network-manager-applet
 
 # GPU tools (NVIDIA hybrid laptop)
 vulkan-tools

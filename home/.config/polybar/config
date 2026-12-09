@@ -68,7 +68,7 @@ font-4 = FontAwesome5Brands:style=Solid:pixelsize=10;3
 
 
 modules-left = i3 info-hackspeed
-modules-right = cpu memory temperature network-wired network-wifi pulseaudio battery updates date
+modules-right = cpu memory temperature network-wired network-wifi bluetooth pulseaudio battery updates date
 
 tray-position = ${env:TRAY_POSITION:none}
 tray-padding = 0
@@ -210,12 +210,17 @@ label-disconnected =
 type = internal/network
 interface = wlan0
 interval = 3
-; always shown; left-click opens the Wi-Fi menu
-format-connected = %{A1:~/.config/polybar/scripts/wifi-menu.sh &:}<label-connected>%{A}
-format-disconnected = %{A1:~/.config/polybar/scripts/wifi-menu.sh &:}<label-disconnected>%{A}
+; display only; Wi-Fi menu is nm-applet in the tray
 label-connected =  %essid% %signal%%
 label-disconnected = 󰖪 Wi-Fi
 label-disconnected-foreground = #586E75
+
+[module/bluetooth]
+type = custom/script
+; left-click opens the Bluetooth menu (connect/disconnect, scan & pair, power)
+exec = ~/.config/polybar/scripts/bluetooth-menu.sh status
+interval = 3
+click-left = ~/.config/polybar/scripts/bluetooth-menu.sh &
 
 [module/pulseaudio]
 type = internal/pulseaudio

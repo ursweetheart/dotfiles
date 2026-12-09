@@ -45,6 +45,5 @@ Change these on a different laptop:
 
 - `home/.config/i3/scripts/display.sh`: output names `eDP-1` / `HDMI-1` and `/sys/class/drm/card1-HDMI-A-1`
 - `home/.config/polybar/config`: network interfaces `enp4s0` / `wlan0`, `thermal-zone = 5`, battery `BAT0`
-- `home/.config/polybar/scripts/wifi-menu.sh`: `wlan0`
 - `aur.txt`: `tuxedo-drivers-dkms` is only for Clevo-based laptops
 - Run an app on the NVIDIA GPU with `prime-run <app>`. CUDA apps (PyTorch etc.) use it automatically.
