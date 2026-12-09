@@ -61,7 +61,7 @@ font-4 = FontAwesome5Brands:style=Solid:pixelsize=10;3
 
 
 modules-left = i3 info-hackspeed
-modules-right = cpu memory temperature network-wired network-wifi bluetooth pulseaudio battery updates date
+modules-right = cpu memory temperature network-wired network-wifi bluetooth pulseaudio battery date
 
 tray-position = ${env:TRAY_POSITION:none}
 tray-padding = 0
@@ -151,12 +151,6 @@ interval = 600
 type = custom/script
 exec = uname -r
 interval = 600
-
-[module/updates]
-type = custom/script
-exec = ~/.config/polybar/scripts/arch_updates.sh
-interval = 60
-label =  %output%
 
 [module/date]
 type = internal/date

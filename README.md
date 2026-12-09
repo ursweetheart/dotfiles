@@ -22,7 +22,7 @@ Configs in `home/` are **symlinked** into your home folder, so editing `~/.confi
 | **i3** | gaps, Windows-like shortcuts, `--no-startup-id` everywhere (no busy cursor) |
 | **Screens** | `display.sh` keeps every screen at its max refresh rate (144 Hz) and switches between HDMI and laptop screen on hotplug |
 | **Screenshots** | `Win+Shift+S` / `Print` area, `Shift+Print` current monitor. Copied to clipboard, never saved |
-| **Polybar** | Nord dark (`launch.sh --solarized` / `--nord` to switch). CPU, RAM, temp, network, Wi-Fi (nm-applet in tray), Bluetooth (click for menu), sound (click to choose output), battery, updates, clock |
+| **Polybar** | Nord dark (`launch.sh --solarized` / `--nord` to switch). CPU, RAM, temp, network, Wi-Fi (nm-applet in tray), Bluetooth (click for menu), sound (click to choose output), battery, clock |
 | **Vietnamese** | fcitx5 + Unikey, `Ctrl+Shift` to switch |
 | **Fn keys** | volume, mic mute, brightness, media, keyboard backlight (needs `tuxedo-drivers-dkms`) |
 | **Look** | capitaine cursors everywhere, picom with blur |
