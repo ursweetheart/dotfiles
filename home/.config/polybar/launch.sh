@@ -1,4 +1,17 @@
 #!/usr/bin/env sh
+# Usage: launch.sh [--nord | --solarized]   (no argument: keep the last palette)
+
+dir="$HOME/.config/polybar"
+pal=${1#--}
+[ -z "$pal" ] && pal=$(cat "$dir/.palette" 2>/dev/null)
+pal=${pal:-nord}
+if [ ! -f "$dir/colors-$pal.ini" ]; then
+  echo "Unknown palette: $pal (have: $(cd "$dir" && ls colors-*.ini | sed 's/colors-//; s/\.ini//' | tr '\n' ' '))"
+  exit 1
+fi
+echo "$pal" > "$dir/.palette"
+# colors.ini is a local copy, not a dotfiles link, so switching never edits the repo
+cp "$dir/colors-$pal.ini" "$dir/colors.ini"
 
 # Terminate already running bar instances
 killall -q polybar

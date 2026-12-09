@@ -16,14 +16,7 @@
 ;
 ;==========================================================
 
-[colors]
-background = #BCC3C3
-background-alt = #002B36
-foreground = #002B36
-foreground-alt = #BCC3C3
-primary = #ffb52a
-secondary = #e60053
-alert = #FF0000
+include-file = ~/.config/polybar/colors.ini
 
 [bar/example]
 monitor = ${env:MONITOR:}
@@ -58,7 +51,7 @@ module-margin-right = 1
 
 ; separator only shows between modules that have something to show
 separator = |
-separator-foreground = #586E75
+separator-foreground = ${colors.muted}
 
 font-0 = "MesloLGLDZ Nerd Font:pixelsize=11;3"
 font-2 = "Wuncon Siji:pixelsize=10;3"
@@ -90,13 +83,13 @@ cursor-click = pointer
 [module/sp1]
 type = custom/text
 content = " | "
-content-foreground = #93A1A1
+content-foreground = ${colors.subtle}
 content-background = ${colors.background-alt}
 
 [module/sp2]
 type = custom/text
 content = " |"
-content-foreground = #93A1A1
+content-foreground = ${colors.subtle}
 content-background = ${colors.background-alt}
 
 [module/i3]
@@ -213,7 +206,7 @@ interval = 3
 ; display only; Wi-Fi menu is nm-applet in the tray
 label-connected =  %essid% %signal%%
 label-disconnected = 󰖪 Wi-Fi
-label-disconnected-foreground = #586E75
+label-disconnected-foreground = ${colors.muted}
 
 [module/bluetooth]
 type = custom/script
@@ -231,7 +224,7 @@ format-volume = %{A1:~/.config/polybar/scripts/audio-menu.py &:}<label-volume>%{
 format-muted = %{A1:~/.config/polybar/scripts/audio-menu.py &:}<label-muted>%{A}
 label-volume =  %percentage%%
 label-muted =  muted
-label-muted-foreground = #586E75
+label-muted-foreground = ${colors.muted}
 click-middle = pactl set-sink-mute @DEFAULT_SINK@ toggle
 click-right = ~/.config/polybar/scripts/audio-menu.py &
 
