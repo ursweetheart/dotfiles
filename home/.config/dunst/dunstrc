@@ -1,7 +1,8 @@
 [global]
     font = Hack 10
     padding = 1
-    frame_color = "#989898"
+    frame_color = "#88C0D0"
+    corner_radius = 10
     frame_width = 2
 
     # allow a small subset of html markup:
