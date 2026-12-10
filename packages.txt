@@ -21,6 +21,7 @@ alacritty
 
 # Look
 ttf-meslo-nerd
+ttf-firacode-nerd
 capitaine-cursors
 
 # Vietnamese typing
