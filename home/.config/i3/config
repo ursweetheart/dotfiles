@@ -232,11 +232,15 @@ bindsym $mod+l exec --no-startup-id "sleep 0.1 && i3lock --blur 5"
 
 ## Cursor theme everywhere (same as Firefox)
 exec --no-startup-id xrdb -merge ~/.Xresources
-exec --no-startup-id ~/.config/i3/scripts/display.sh
+exec --no-startup-id xset s off -dpms
+exec_always --no-startup-id ~/.config/i3/scripts/display.sh
 #exec xrandr --auto --output HDMI-1 --mode 1920x1080 --above HDMI-2
 
 exec --no-startup-id feh --bg-fill ~/.config/i3/wallpaper.png
 
+# keyring for VS Code / libsecret; dbus env must be exported first so apps can find it
+exec --no-startup-id dbus-update-activation-environment --all
+exec --no-startup-id gnome-keyring-daemon --start --components=secrets
 exec --no-startup-id dunst
 exec --no-startup-id picom
 exec --no-startup-id redshift
@@ -245,5 +249,5 @@ exec --no-startup-id fcitx5 -d
 exec --no-startup-id /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
 exec_always --no-startup-id autotiling
 
-exec_always --no-startup-id mkfifo /tmp/xobpipe && tail -f /tmp/xobpipe | xob -t 2170 & disown
+exec_always --no-startup-id sh -c '[ -p /tmp/xobpipe ] || mkfifo /tmp/xobpipe; pgrep -x xob >/dev/null || (tail -f /tmp/xobpipe | xob -t 2170)'
 #exec ~/.i3/launch.sh
