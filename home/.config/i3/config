@@ -124,7 +124,7 @@ bindsym $mod+r mode "resize"
 exec_always --no-startup-id ~/.config/polybar/launch.sh
 
 # class                 border  backgr. text    indicator child_border
-client.focused          #000000 #000000 #ffffff #000000   #000000
+client.focused          #81A1C1 #000000 #ffffff #81A1C1   #81A1C1
 client.focused_inactive #000000 #000000 #ffffff #000000   #000000
 client.unfocused        #000000 #000000 #888888 #000000   #000000
 client.urgent           #000000 #000000 #ffffff #000000   #000000
@@ -151,13 +151,11 @@ exec --no-startup-id "i3-msg 'workspace 1; exec alacritty'"
 
 for_window [title="Calculator"] floating enable
 for_window [title="Timer"] floating enable
-for_window [class="^.*"] border pixel 1
+for_window [class="^.*"] border pixel 2
 
 ## Space between windows (inner) and around the screen edge (outer)
 gaps inner 8
 gaps outer 2
-for_window [class="librewolf"] border none
-for_window [class="firefox"] border none
 for_window [class="mpv"] floating enable
 for_window [class="imv"] floating enable
 for_window [class="zenity"] floating enable
