@@ -56,6 +56,12 @@ link_configs() {
         ln -s "$src" "$dst"
         echo "   linked ~/$f"
     done
+
+    # snixembed crash fix, preloaded by the i3 config
+    local fix="$HOME/.local/lib/snixembed-fix"
+    # shellcheck disable=SC2046
+    gcc -shared -fPIC -O2 -o "$fix/fix.so" "$fix/fix.c" $(pkg-config --cflags --libs gobject-2.0) ||
+        warn "snixembed crash fix not built: install gcc and pkgconf, then rerun with --configs-only"
 }
 
 system_settings() {
