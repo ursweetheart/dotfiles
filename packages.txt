@@ -10,6 +10,7 @@ dunst
 libnotify
 feh
 waypaper
+matugen
 xob
 dex
 polkit-gnome

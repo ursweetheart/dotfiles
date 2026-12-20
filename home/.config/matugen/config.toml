@@ -1,0 +1,38 @@
+# Wallpaper colours, run by waypaper's post_command (or `wall IMAGE`).
+# Outputs are local files outside the repo.
+[config]
+
+# Terminal colours: still recognisably red, green..., shifted toward the wallpaper.
+[config.custom_colors]
+red = "#BF616A"
+green = "#A3BE8C"
+yellow = "#EBCB8B"
+blue = "#81A1C1"
+magenta = "#B48EAD"
+cyan = "#88C0D0"
+
+[templates.polybar]
+input_path = "~/.config/matugen/templates/polybar.ini"
+output_path = "~/.config/polybar/colors-wallpaper.ini"
+# setsid and the redirect: matugen waits on a hook's output, and the bar must outlive it
+post_hook = "setsid -f ~/.config/polybar/launch.sh --wallpaper >/dev/null 2>&1"
+
+[templates.i3]
+input_path = "~/.config/matugen/templates/i3.conf"
+output_path = "~/.config/i3/colors.conf"
+post_hook = "i3-msg reload >/dev/null"
+
+[templates.alacritty]
+input_path = "~/.config/matugen/templates/alacritty.toml"
+output_path = "~/.config/alacritty/colors-wallpaper.toml"
+# windows that were open before this file existed don't watch it
+post_hook = "touch ~/.config/alacritty/alacritty.toml"
+
+[templates.rofi]
+input_path = "~/.config/matugen/templates/rofi.rasi"
+output_path = "~/.config/rofi/themes/colors-wallpaper.rasi"
+
+[templates.dunst]
+input_path = "~/.config/matugen/templates/dunst.conf"
+output_path = "~/.config/dunst/dunstrc.d/50-wallpaper.conf"
+post_hook = "dunstctl reload"

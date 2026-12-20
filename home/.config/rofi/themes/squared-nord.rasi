@@ -97,3 +97,6 @@ element-icon {
 element-text {
     text-color: inherit;
 }
+
+/* wallpaper colours (written by matugen), override the Nord ones above */
+?import "~/.config/rofi/themes/colors-wallpaper.rasi"

@@ -134,6 +134,8 @@ client.unfocused        #000000 #000000 #888888 #000000   #000000
 client.urgent           #000000 #000000 #ffffff #000000   #000000
 client.placeholder      #000000 #000000 #ffffff #000000   #000000
 client.background       #ffffff
+# wallpaper accent (written by matugen), overrides client.focused above
+include ~/.config/i3/colors.conf
 
 ########################################################################
 ########################################################################
