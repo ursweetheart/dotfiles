@@ -1,5 +1,5 @@
 set $mod Mod4
-font pango:Hack 9
+font pango:JetBrainsMono Nerd Font 9
 floating_modifier $mod
 
 # start a terminal
@@ -122,6 +122,10 @@ bindsym $mod+r mode "resize"
 # Status Bar:
 #
 exec_always --no-startup-id ~/.config/polybar/launch.sh
+# tray bridge: polybar only takes XEmbed icons, apps like Yapfast use StatusNotifierItem
+# snixembed segfaults in libdbusmenu when an app (Zalo) quits via its tray menu: the preload fixes that
+# (source and build line in ~/.local/lib/snixembed-fix/fix.c); the loop is only a fallback
+exec --no-startup-id sh -c 'while :; do LD_PRELOAD=$HOME/.local/lib/snixembed-fix/fix.so snixembed; sleep 2; done'
 
 # class                 border  backgr. text    indicator child_border
 client.focused          #81A1C1 #000000 #ffffff #81A1C1   #81A1C1

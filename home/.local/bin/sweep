@@ -36,6 +36,7 @@ ask() {
     read -r -p "  Clean it? [y/N] " a; [[ $a == [yY]* ]]
 }
 done_() { freed=$(( freed + $1 )); printf '  %scleaned%s\n' "$grn" "$rst"; }
+empty() { find "$@" -mindepth 1 -delete; }   # unlike dir/*, includes hidden files
 
 # 1. Old package downloads (keep the newest copy of each installed package)
 if command -v paccache >/dev/null; then
@@ -45,7 +46,7 @@ if command -v paccache >/dev/null; then
           m=(u=="GiB")?v*1048576:(u=="MiB")?v*1024:(u=="KiB")?v:v/1024; print int(m)}')
     total=$(( ${kib:-0} + ${kib2:-0} ))
     if ask "Old package downloads" "$total" "  /var/cache/pacman/pkg: older versions, and packages you've uninstalled"; then
-        sudo paccache -qrk1; sudo paccache -qruk0; done_ "$total"
+        sudo paccache -qrk1 && sudo paccache -qruk0 && done_ "$total"
     fi
 fi
 
@@ -64,19 +65,19 @@ fi
 # 3. yay build files
 kib=$(size_of ~/.cache/yay)
 if ask "yay build files" "$kib" "  ~/.cache/yay: sources downloaded to build AUR packages"; then
-    rm -rf ~/.cache/yay/* && done_ "$kib"
+    empty ~/.cache/yay && done_ "$kib"
 fi
 
 # 4. Trash
 kib=$(size_of ~/.local/share/Trash/files ~/.local/share/Trash/info)
 if ask "Trash" "$kib" "  ~/.local/share/Trash: files you deleted in Thunar"; then
-    rm -rf ~/.local/share/Trash/files/* ~/.local/share/Trash/info/* && done_ "$kib"
+    empty ~/.local/share/Trash/files ~/.local/share/Trash/info && done_ "$kib"
 fi
 
 # 5. Thumbnails
 kib=$(size_of ~/.cache/thumbnails)
 if ask "Image thumbnails" "$kib" "  ~/.cache/thumbnails: rebuilt automatically when needed"; then
-    rm -rf ~/.cache/thumbnails/* && done_ "$kib"
+    empty ~/.cache/thumbnails && done_ "$kib"
 fi
 
 # 6. Firefox cache (only while Firefox is closed)
@@ -84,16 +85,29 @@ kib=$(size_of ~/.cache/mozilla)
 if pgrep -x firefox >/dev/null; then
     printf '\n%sFirefox cache%s  %s\n  %sskipped: close Firefox first%s\n' "$b" "$rst" "$(human "$kib")" "$dim" "$rst"
 elif ask "Firefox cache" "$kib" "  ~/.cache/mozilla: cached web pages and videos (logins and history are kept)"; then
-    rm -rf ~/.cache/mozilla/* && done_ "$kib"
+    empty ~/.cache/mozilla && done_ "$kib"
 fi
 
-# 7. System logs older than 2 weeks
-kib=$(du -sk /var/log/journal 2>/dev/null | awk '{print $1}'); kib=${kib:-0}
-if ask "System logs" "$kib" "  /var/log/journal: removes entries older than 2 weeks (this is the whole size)"; then
-    before=$kib
-    sudo journalctl -q --vacuum-time=2weeks
-    after=$(du -sk /var/log/journal 2>/dev/null | awk '{print $1}')
-    done_ $(( before - ${after:-before} ))
+# 7. Developer caches: downloaded or rebuilt again when needed
+if command -v uv >/dev/null; then
+    dir=$(uv cache dir); kib=$(size_of "$dir")
+    if ask "uv cache" "$kib" "  $dir: Python packages (may free less: projects can share these files)"; then
+        uv cache clean && done_ "$kib"
+    fi
+fi
+if command -v npm >/dev/null; then
+    dir=$(npm config get cache)/_cacache; kib=$(size_of "$dir")
+    if ask "npm cache" "$kib" "  $dir: downloaded JavaScript packages"; then
+        npm cache clean --force --loglevel=error && done_ "$kib"
+    fi
+fi
+kib=$(size_of ~/.cache/pip)
+if ask "pip cache" "$kib" "  ~/.cache/pip: downloaded Python packages"; then
+    empty ~/.cache/pip && done_ "$kib"
+fi
+kib=$(size_of ~/.cache/go-build)
+if ask "Go build cache" "$kib" "  ~/.cache/go-build: compiled Go code"; then
+    empty ~/.cache/go-build && done_ "$kib"
 fi
 
 # 8. Crash dumps
@@ -103,7 +117,8 @@ if ask "Crash dumps" "$kib" "  /var/lib/systemd/coredump: memory dumps from apps
 fi
 
 # 9. Config backups made by ~/dotfiles/install.sh
-mapfile -t baks < <(find "$HOME" -maxdepth 5 -name '*.bak-[0-9]*' -not -path "$HOME/dotfiles/*" 2>/dev/null)
+d='[0-9]'; stamp="$d$d$d$d$d$d$d$d-$d$d$d$d$d$d"   # install.sh's date +%Y%m%d-%H%M%S
+mapfile -t baks < <(find "$HOME" -maxdepth 5 -name "*.bak-$stamp" ! -type d -not -path "$HOME/dotfiles/*" 2>/dev/null)
 kib=0; [ ${#baks[@]} -gt 0 ] && kib=$(size_of "${baks[@]}")
 if ask "Old config backups" "$kib" "  ${#baks[@]} *.bak-<date> files left by install.sh"; then
     rm -f -- "${baks[@]}" && done_ "$kib"
