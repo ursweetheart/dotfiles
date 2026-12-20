@@ -241,6 +241,8 @@ exec_always --no-startup-id ~/.config/i3/scripts/display.sh
 #exec xrandr --auto --output HDMI-1 --mode 1920x1080 --above HDMI-2
 
 exec --no-startup-id feh --bg-fill ~/.config/i3/wallpaper.png
+# more saturated colors on the laptop panel; strength 1.0 restores the default
+exec --no-startup-id ~/.config/i3/scripts/vibrance.py eDP-1 1.25
 
 # keyring for VS Code / libsecret; dbus env must be exported first so apps can find it
 exec --no-startup-id dbus-update-activation-environment --all
