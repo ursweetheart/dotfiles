@@ -11,6 +11,7 @@ libnotify
 feh
 waypaper
 matugen
+adw-gtk-theme
 # tray bridge for polybar; gcc and pkgconf build its crash fix in install.sh
 snixembed
 gcc

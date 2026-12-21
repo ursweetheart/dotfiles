@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # wall: set a wallpaper and recolour the desktop to match it.
 #
-#   wall IMAGE   set IMAGE; polybar, i3, rofi, alacritty and dunst take its colours
+#   wall IMAGE   set IMAGE; polybar, i3, rofi, alacritty, dunst and GTK apps take its colours
 #
 # The work is waypaper's post_command, so picking a picture in waypaper does the same.
 set -euo pipefail

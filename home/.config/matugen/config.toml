@@ -36,3 +36,8 @@ output_path = "~/.config/rofi/themes/colors-wallpaper.rasi"
 input_path = "~/.config/matugen/templates/dunst.conf"
 output_path = "~/.config/dunst/dunstrc.d/50-wallpaper.conf"
 post_hook = "dunstctl reload"
+
+# GTK3 apps (Thunar). Open windows pick the colours up when reopened.
+[templates.gtk3]
+input_path = "~/.config/matugen/templates/gtk.css"
+output_path = "~/.config/gtk-3.0/gtk.css"
