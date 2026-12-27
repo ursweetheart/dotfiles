@@ -3,13 +3,12 @@
 [config]
 
 # Terminal colours: still recognisably red, green..., shifted toward the wallpaper.
+# Blue and cyan are not here: the alacritty template takes them from the wallpaper.
 [config.custom_colors]
 red = "#BF616A"
 green = "#A3BE8C"
 yellow = "#EBCB8B"
-blue = "#81A1C1"
 magenta = "#B48EAD"
-cyan = "#88C0D0"
 
 [templates.polybar]
 input_path = "~/.config/matugen/templates/polybar.ini"
@@ -41,3 +40,7 @@ post_hook = "dunstctl reload"
 [templates.gtk3]
 input_path = "~/.config/matugen/templates/gtk.css"
 output_path = "~/.config/gtk-3.0/gtk.css"
+
+[templates.lock]
+input_path = "~/.config/matugen/templates/lock.sh"
+output_path = "~/.config/i3/lock.sh"
