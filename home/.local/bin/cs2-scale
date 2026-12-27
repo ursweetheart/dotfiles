@@ -1,0 +1,27 @@
+#!/bin/sh
+# Stretch the monitor to CS2's saved resolution while the game runs.
+# Steam launch option: see cs2/README.md
+# shortcut: one fixed monitor (override with CS2_OUTPUT), polls the config every 2s.
+out=${CS2_OUTPUT:-HDMI-1}
+
+xr() { if [ -n "$DRYRUN" ]; then echo "xrandr $*"; else /usr/bin/xrandr "$@"; fi; }
+val() { sed -n "s/.*\"setting\.$1\"[^\"]*\"\([0-9]*\)\".*/\1/p" "$cfg"; }
+
+cfg=$CS2_CFG
+[ -n "$cfg" ] || cfg=$(ls -t "$HOME"/.local/share/Steam/userdata/*/730/local/cfg/cs2_video.txt 2>/dev/null | head -n 1)
+
+last=
+fit() {
+    w=$(val defaultres); h=$(val defaultresheight)
+    [ -n "$w" ] && [ -n "$h" ] && [ "${w}x$h" != "$last" ] || return 0
+    last=${w}x$h
+    xr --output "$out" --scale-from "$last" --filter bilinear
+}
+
+trap 'kill $watcher 2>/dev/null; xr --output "$out" --scale 1x1' EXIT
+trap 'exit 1' INT TERM HUP
+
+fit
+( while sleep 2; do fit; done ) &
+watcher=$!
+"$@"

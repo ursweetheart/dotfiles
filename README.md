@@ -48,3 +48,7 @@ Change these on a different laptop:
 - `home/.config/polybar/config`: network interfaces `enp4s0` / `wlan0`, `thermal-zone = 5`, battery `BAT0`
 - `aur.txt`: `tuxedo-drivers-dkms` is only for Clevo-based laptops
 - Run an app on the NVIDIA GPU with `prime-run <app>`. CUDA apps (PyTorch etc.) use it automatically.
+
+## CS2
+
+Setup, launch options and screen scaling: [cs2/README.md](cs2/README.md).
