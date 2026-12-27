@@ -12,7 +12,11 @@ if [ "$1" = status ]; then
         echo "%{F#586E75}󰂲 BT%{F-}"
         exit 0
     fi
-    names=$(bt devices Connected | cut -d' ' -f3- | paste -sd, -)
+    # "name 88%", without the % for devices that don't report a battery
+    names=$(bt devices Connected | while read -r _ mac name; do
+        level=$(bt info "$mac" | sed -n 's/.*Battery Percentage:.*(\([0-9]*\)).*/\1/p')
+        echo "$name${level:+ $level%}"
+    done | paste -sd, -)
     if [ -n "$names" ]; then echo "󰂱 $names"; else echo "󰂯"; fi
     exit 0
 fi
